@@ -1,7 +1,18 @@
 services:
   app:
     container_name: sva_app
-    build: .
+    build:
+      context: .
+      args:
+        - LLM_PROVIDER=${LLM_PROVIDER:-}
+        - LLM_MODEL_NAME=${LLM_MODEL_NAME:-}
+        - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+        - MAPBOX_API_TOKEN=${MAPBOX_API_TOKEN:-}
+        - ENVIRONMENT=${ENVIRONMENT:-production}
+        - LOGFIRE_TOKEN=${LOGFIRE_TOKEN:-}
+        - LANGFUSE_SECRET_KEY=${LANGFUSE_SECRET_KEY:-}
+        - LANGFUSE_PUBLIC_KEY=${LANGFUSE_PUBLIC_KEY:-}
+        - LANGFUSE_BASE_URL=${LANGFUSE_BASE_URL:-}
     ports:
       - "8000:8000"
     expose:

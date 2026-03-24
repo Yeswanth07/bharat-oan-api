@@ -22,6 +22,28 @@ RUN pip config set global.index-url https://pypi.org/simple
 RUN python3 -m pip install --upgrade pip && python3 -m pip install --upgrade setuptools && python3 -m pip install --upgrade wheel
 RUN python3 -m pip install --no-cache-dir -r requirements.txt
 
+# Add build arguments for configuration
+ARG LLM_PROVIDER
+ARG LLM_MODEL_NAME
+ARG GEMINI_API_KEY
+ARG MAPBOX_API_TOKEN
+ARG ENVIRONMENT
+ARG LOGFIRE_TOKEN
+ARG LANGFUSE_SECRET_KEY
+ARG LANGFUSE_PUBLIC_KEY
+ARG LANGFUSE_BASE_URL
+
+# Set them as environment variables in the image
+ENV LLM_PROVIDER=$LLM_PROVIDER \
+    LLM_MODEL_NAME=$LLM_MODEL_NAME \
+    GEMINI_API_KEY=$GEMINI_API_KEY \
+    MAPBOX_API_TOKEN=$MAPBOX_API_TOKEN \
+    ENVIRONMENT=$ENVIRONMENT \
+    LOGFIRE_TOKEN=$LOGFIRE_TOKEN \
+    LANGFUSE_SECRET_KEY=$LANGFUSE_SECRET_KEY \
+    LANGFUSE_PUBLIC_KEY=$LANGFUSE_PUBLIC_KEY \
+    LANGFUSE_BASE_URL=$LANGFUSE_BASE_URL
+
 # Copy application code
 COPY . .
 
