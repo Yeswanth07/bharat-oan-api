@@ -74,6 +74,7 @@ jobs:
             LLM_PROVIDER=${{ vars.LLM_PROVIDER }}
             LLM_MODEL_NAME=${{ vars.LLM_MODEL_NAME }}
             GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }}
+            OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }}
             MAPBOX_API_TOKEN=${{ secrets.MAPBOX_API_TOKEN }}
             ENVIRONMENT=${{ vars.ENVIRONMENT }}
             LOGFIRE_TOKEN=${{ secrets.LOGFIRE_TOKEN }}
